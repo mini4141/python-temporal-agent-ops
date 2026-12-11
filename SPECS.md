@@ -54,7 +54,7 @@ api/         Django project (tasks, audit)
 tools/       FastAPI agent tool service
 workflows/   Temporal workflows, activities, worker
 cdc/         replication consumer
-console/     React and Next.js
+console/     React and TypeScript
 infra/       Terraform
 scripts/  docs/  tests/  proof/
 ```
