@@ -1,0 +1,26 @@
+# requests and traces per service, last hour (az monitor app-insights query)
+itemType    cloud_RoleName  count_
+----------  --------------  ------
+dependency  worker          55    
+trace       worker          30    
+dependency  tools           184   
+trace       tools           108   
+request     tools           58    
+dependency  celery          12    
+trace       cdc             291   
+dependency  cdc             246   
+trace       api             399   
+request     api             406   
+dependency  api             854   
+
+# latest Celery and CDC log lines in App Insights
+timestamp                    cloud_RoleName  message          
+---------------------------  --------------  -----------------
+2026-12-12T05:16:43.732573Z  cdc             audit row written
+2026-12-12T05:16:35.163663Z  cdc             audit row written
+2026-12-12T05:16:26.897414Z  cdc             audit row written
+2026-12-12T05:16:18.630383Z  worker          worker started   
+2026-12-12T05:15:15.377227Z  cdc             audit row written
+2026-12-12T05:15:04.900391Z  cdc             audit row written
+2026-12-12T05:14:56.624081Z  cdc             audit row written
+2026-12-12T05:14:56.570235Z  cdc             audit row written

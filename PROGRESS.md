@@ -1,6 +1,6 @@
 # PROGRESS
 
-Started: 2026-12-12. Cloud window start: not started.
+Started: 2026-12-12. Cloud window: 2026-12-12T03:48:24Z (deploy.sh start) to 05:50Z (verify-destroyed exit 0), about 2 h; Azure southeastasia.
 
 ## Baseline (before build, 2026-12-12)
 - Free space on C: 41.7 GB (41749 MB)
@@ -28,7 +28,7 @@ Started: 2026-12-12. Cloud window start: not started.
 - [x] Playwright browser automation (`workflows/activities/browser.py`)
 - [x] LLM tool-calling agent (mock) (`tools/agent.py`)
 - [x] React and TypeScript console, TanStack Query (`console/`)
-- [ ] Azure Container Apps, Terraform, CI/CD (`infra/`, `.github/workflows`) (CI done; cloud in Phase 2)
+- [x] Azure Container Apps, Terraform, CI/CD (`infra/`, `.github/workflows`)
 
 ## Phase 1: local (SPECS section 9)
 - [x] `tests/`: pytest, replay and activity reports
@@ -37,12 +37,22 @@ Started: 2026-12-12. Cloud window start: not started.
 - [x] `scripts/test-all.sh` green, CI green on `main` (run 48926418937)
 
 ## Phase 2: cloud (SPECS section 10)
-- [ ] `screenshots/01-cloud-console.png`, `02-cloud-temporal.png`
-- [ ] `logs/cloud-resume.txt`, `resources.txt`
+- [x] `screenshots/01-cloud-console.png`, `02-cloud-temporal.png`
+- [x] `logs/cloud-resume.txt`, `resources.txt`
 
 ## Phase 3: destroy (SPECS section 11)
-- [ ] `destroy.sh` scales container apps to 0, empties ACR, deletes the resource group
-- [ ] `verify-destroyed.sh` exit 0, output in `proof/phase3-destroy/verify-destroyed.txt`
+- [x] `destroy.sh` scales container apps to 0, empties ACR, deletes the resource group
+- [x] `verify-destroyed.sh` exit 0, output in `proof/phase3-destroy/verify-destroyed.txt`
 
 ## Phase 4: write-up
-- [ ] `docs/PORTFOLIO.md`
+- [x] `docs/PORTFOLIO.md`
+
+## Phase 2 notes (fixes during the cloud run)
+- Postgres `B_Standard_B1ms` SkuNotAvailable -> `GP_Standard_D2ds_v4`.
+- Terraform `for_each` over apps with different object shapes -> iterate over app names.
+- nginx could not resolve `api` (no search suffixes) -> internal FQDN.
+- Temporal schema needs `btree_gin` -> `azure.extensions=BTREE_GIN`.
+- CDC broke under OpenTelemetry psycopg2 instrumentation -> disabled for the CDC app.
+- Celery crashed on Azure Redis 6.0 (kombu 5.7 uses a 6.2 command) -> Celery 5.5.3 / kombu 5.5.4 (image v3).
+- Seed task 1 in the cloud stayed `created`: it was posted while Temporal was still failing its schema setup. Later tasks ran normally.
+- Destroy: 41 resources, `verify-destroyed.sh` exit 0, Key Vault purged.

@@ -1,0 +1,61 @@
+$ POST https://tools.greenpebble-5eb011b9.southeastasia.azurecontainerapps.io/plan  {title: 'check 3 items', items: [item-01, item-02, item-20]}
+{
+    "model": "mock-agent-1",
+    "tools": [
+        "fetch_page",
+        "summarise"
+    ],
+    "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+            {
+                "id": "call_8c84d1eaab6c",
+                "type": "function",
+                "function": {
+                    "name": "fetch_page",
+                    "arguments": "{\"item\": \"item-01\"}"
+                }
+            },
+            {
+                "id": "call_4c2f9df38527",
+                "type": "function",
+                "function": {
+                    "name": "fetch_page",
+                    "arguments": "{\"item\": \"item-02\"}"
+                }
+            },
+            {
+                "id": "call_4321b2134daa",
+                "type": "function",
+                "function": {
+                    "name": "fetch_page",
+                    "arguments": "{\"item\": \"item-20\"}"
+                }
+            },
+            {
+                "id": "call_f6f84e8b04bf",
+                "type": "function",
+                "function": {
+                    "name": "summarise",
+                    "arguments": "{\"items\": 3}"
+                }
+            }
+        ]
+    },
+    "finish_reason": "tool_calls"
+}
+
+$ same request again (deterministic: identical tool call ids)
+call_8c84d1eaab6c
+
+$ POST https://tools.greenpebble-5eb011b9.southeastasia.azurecontainerapps.io/tool/summarise
+{
+    "model": "mock-agent-1",
+    "counts": {
+        "ok": 1,
+        "degraded": 1,
+        "down": 1
+    },
+    "summary": "3 items checked: 1 ok, 1 degraded, 1 down. Needs attention: item-02, item-20."
+}

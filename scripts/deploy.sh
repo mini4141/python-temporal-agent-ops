@@ -8,7 +8,9 @@ echo "== $(date -u +%FT%TZ) deploy start (subscription from az account show)"
 
 echo "== 1. terraform apply: group, network, ACR, Postgres, Redis, Key Vault, App Insights, Container Apps environment"
 tf init -input=false >/dev/null
-tf apply -auto-approve -var "subscription_id=$SUB" -var deploy_apps=false -var "image_tag=$TAG"
+# on a re-run the apps already exist: keep them (deploy_apps=false would delete them)
+APPS=false; tf state list 2>/dev/null | grep -q '^azurerm_container_app\.app' && APPS=true
+tf apply -auto-approve -var "subscription_id=$SUB" -var "deploy_apps=$APPS" -var "image_tag=$TAG"
 
 echo "== 2. images to ACR"
 ACR="$(out acr_name)"; LOGIN="$(out acr_login_server)"

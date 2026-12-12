@@ -1,0 +1,69 @@
+# terraform outputs
+acr_login_server = "acrtaozt43h.azurecr.io"
+acr_name = "acrtaozt43h"
+app_insights = "appi-tao-zt43h"
+console_url = "https://console.greenpebble-5eb011b9.southeastasia.azurecontainerapps.io"
+key_vault = "kv-tao-zt43h"
+postgres_fqdn = "psql-tao-zt43h.postgres.database.azure.com"
+redis_host = "redis-tao-zt43h.redis.cache.windows.net"
+temporal_ui_url = "https://temporal-ui.greenpebble-5eb011b9.southeastasia.azurecontainerapps.io"
+tools_url = "https://tools.greenpebble-5eb011b9.southeastasia.azurecontainerapps.io"
+
+# az resource list -g rg-python-temporal-agent-ops
+Name                                                   Location
+-----------------------------------------------------  -------------
+id-tao-apps                                            southeastasia
+redis-tao-zt43h                                        southeastasia
+privatelink.redis.cache.windows.net                    global
+tao-zt43h.private.postgres.database.azure.com          global
+kv-tao-zt43h                                           southeastasia
+vnet-tao                                               southeastasia
+acrtaozt43h                                            southeastasia
+law-tao-zt43h                                          southeastasia
+privatelink.redis.cache.windows.net/redis-link         global
+tao-zt43h.private.postgres.database.azure.com/pg-link  global
+appi-tao-zt43h                                         southeastasia
+cae-tao                                                southeastasia
+Application Insights Smart Detection                   global
+pe-redis-tao                                           southeastasia
+pe-redis-tao.nic.<ID>  southeastasia
+psql-tao-zt43h                                         southeastasia
+console                                                southeastasia
+celery                                                 southeastasia
+worker                                                 southeastasia
+tools                                                  southeastasia
+temporal-ui                                            southeastasia
+api                                                    southeastasia
+temporal                                               southeastasia
+cdc                                                    southeastasia
+
+# container apps
+Name         State    Image                                                Cpu    Ingress    Min
+-----------  -------  ---------------------------------------------------  -----  ---------  -----
+api          Running  acrtaozt43h.azurecr.io/tao/app:v3                    0.5    False
+worker       Running  acrtaozt43h.azurecr.io/tao/worker:v3                 1                 1
+cdc          Running  acrtaozt43h.azurecr.io/tao/app:v3                    0.25              1
+celery       Running  acrtaozt43h.azurecr.io/tao/app:v3                    0.5               1
+console      Running  acrtaozt43h.azurecr.io/tao/console:v3                0.25   True
+temporal-ui  Running  acrtaozt43h.azurecr.io/temporalio/ui:2.60.1          0.25   True       1
+tools        Running  acrtaozt43h.azurecr.io/tao/app:v3                    0.5    True
+temporal     Running  acrtaozt43h.azurecr.io/temporalio/auto-setup:1.29.7  0.5    False      1
+
+# postgres
+Sku               Version    PublicAccess    State
+----------------  ---------  --------------  -------
+Standard_D2ds_v4  16         Disabled        Ready
+Name       Value
+---------  -------
+wal_level  logical
+
+# redis
+Sku    Capacity    PublicAccess    Tls
+-----  ----------  --------------  -----
+Basic  0           Disabled        1.2
+
+# key vault secrets (names only; apps read them through their managed identity)
+appinsights-cs
+django-secret-key
+postgres-password
+redis-url

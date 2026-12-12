@@ -18,3 +18,8 @@
 - 2026-12-12: The API has internal ingress only; the console's nginx is the single public entry (`/api`). The FastAPI tool service is public so the proof script can call `/plan`.
 - 2026-12-12: Cloud crash demo stops the worker by deactivating its revision and starts it again by activating it.
 - 2026-12-12: The CDC consumer grants itself the REPLICATION attribute at start (needed on Azure Flexible Server, a no-op for the local superuser).
+- 2026-12-12: Postgres SKU `GP_Standard_D2ds_v4`: `B_Standard_B1ms` returned SkuNotAvailable in southeastasia for this subscription (same as earlier projects); the server lives only for the showcase window.
+- 2026-12-12: On Container Apps the console's nginx uses the API's internal FQDN (`api.internal.<env domain>`): nginx's own resolver does not apply DNS search suffixes, so the short name `api` failed.
+- 2026-12-12: Azure Postgres allow-lists `btree_gin` (`azure.extensions`), which Temporal's visibility schema creates.
+- 2026-12-12: The CDC app disables OpenTelemetry's psycopg2 instrumentation (`OTEL_PYTHON_DISABLED_INSTRUMENTATIONS=psycopg2`): its traced cursor has no replication methods.
+- 2026-12-12: Celery 5.5.3 with kombu 5.5.4: kombu 5.7 restores unacked messages with `ZRANGE ... BYSCORE REV` (Redis 6.2+), which Azure Cache for Redis (6.0) rejects, so the Celery worker crashed in the cloud.

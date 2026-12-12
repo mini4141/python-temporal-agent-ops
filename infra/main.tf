@@ -74,6 +74,9 @@ resource "azurerm_subnet" "pg" {
   resource_group_name  = azurerm_resource_group.rg.name
   virtual_network_name = azurerm_virtual_network.vnet.name
   address_prefixes     = ["10.80.2.0/28"]
+  lifecycle {
+    ignore_changes = [service_endpoints] # Azure adds Microsoft.Storage for the Postgres server
+  }
   delegation {
     name = "pg"
     service_delegation {
@@ -124,7 +127,7 @@ resource "azurerm_postgresql_flexible_server" "pg" {
   resource_group_name           = azurerm_resource_group.rg.name
   location                      = var.location
   version                       = "16"
-  sku_name                      = "B_Standard_B1ms"
+  sku_name                      = "GP_Standard_D2ds_v4" # B1ms is refused in southeastasia for this subscription
   storage_mb                    = 32768
   backup_retention_days         = 7
   geo_redundant_backup_enabled  = false
@@ -142,8 +145,9 @@ resource "azurerm_postgresql_flexible_server" "pg" {
 
 resource "azurerm_postgresql_flexible_server_configuration" "cfg" {
   for_each = {
-    wal_level                = "logical" # change data capture (test_decoding slot)
-    require_secure_transport = "off"     # private VNet only; Temporal's auto-setup image connects without TLS
+    wal_level                = "logical"   # change data capture (test_decoding slot)
+    require_secure_transport = "off"       # private VNet only; Temporal's auto-setup image connects without TLS
+    "azure.extensions"       = "BTREE_GIN" # Temporal visibility schema creates this extension
   }
   name      = each.key
   server_id = azurerm_postgresql_flexible_server.pg.id

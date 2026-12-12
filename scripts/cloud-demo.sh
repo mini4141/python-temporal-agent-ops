@@ -42,22 +42,33 @@ echo "== resources"
   az keyvault secret list --subscription "$SUB" --vault-name "$(out key_vault)" --query "[].name" -o tsv
 } 2>&1 | redact > "$P/resources.txt"
 
+# App Insights query as a plain table (the CLI's table output does not render analytics results)
+aiq() {
+  az monitor app-insights query --subscription "$SUB" -g "$RG" --app "$(out app_insights)" --analytics-query "$1" -o json |
+    python -c "
+import json, sys
+t = json.load(sys.stdin)['tables'][0]
+cols = [c['name'] for c in t['columns']]
+rows = [[str(v)[:110] for v in r] for r in t['rows']]
+w = [max([len(c)] + [len(r[i]) for r in rows]) for i, c in enumerate(cols)]
+for r in [cols, ['-' * x for x in w]] + rows:
+    print('  '.join(v.ljust(w[i]) for i, v in enumerate(r)))"
+}
+
 echo "== application insights (wait for ingestion)"
 sleep 90
 {
   echo "# requests and traces per service, last hour (az monitor app-insights query)"
-  az monitor app-insights query --subscription "$SUB" -g "$RG" --app "$(out app_insights)" --analytics-query \
-    "union requests, traces, dependencies | where timestamp > ago(1h) | summarize count() by itemType, cloud_RoleName | order by cloud_RoleName" -o table
+  aiq "union requests, traces, dependencies | where timestamp > ago(1h) | summarize count() by itemType, cloud_RoleName | order by cloud_RoleName"
   echo; echo "# latest Celery and CDC log lines in App Insights"
-  az monitor app-insights query --subscription "$SUB" -g "$RG" --app "$(out app_insights)" --analytics-query \
-    "traces | where message has_any ('audit row written', 'export built', 'notification sent', 'worker started') | top 8 by timestamp | project timestamp, cloud_RoleName, message" -o table
+  aiq "traces | where message has_any ('audit row written', 'export built', 'notification sent', 'worker started') | top 8 by timestamp | project timestamp, cloud_RoleName, message"
 } 2>&1 | redact > "$P/logs/app-insights.txt"
 cat "$P/logs/app-insights.txt" | head -30
 
 bash scripts/capture-proof.sh phase2-cloud
 for f in agent-plan cdc-audit celery-export; do mv -f "$P/logs/$f.txt" "$P/logs/cloud-$f.txt"; done
 redact < "$P/logs/temporal-history.json" > "$P/logs/cloud-temporal-history.json" && rm -f "$P/logs/temporal-history.json"
-docker run --rm -v "$(winpath "$ROOT/$P"):/out" -w /app tao/worker:local python scripts/capture.py text \
+MSYS_NO_PATHCONV=1 docker run --rm -v "$(winpath "$ROOT/$P"):/out" -w /app tao/worker:local python scripts/capture.py text \
   /out/logs/app-insights.txt /out/screenshots/06-cloud-app-insights.png "Application Insights: telemetry from the container apps"
-docker run --rm -v "$(winpath "$ROOT/$P"):/out" -w /app tao/worker:local python scripts/capture.py text \
+MSYS_NO_PATHCONV=1 docker run --rm -v "$(winpath "$ROOT/$P"):/out" -w /app tao/worker:local python scripts/capture.py text \
   /out/resources.txt /out/screenshots/07-cloud-resources.png "Azure resources (rg-python-temporal-agent-ops)"

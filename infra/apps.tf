@@ -57,7 +57,11 @@ locals {
       image   = "${local.acr}/tao/app:${var.image_tag}", cpu = 0.25, memory = "0.5Gi", min = 1
       command = ["python", "-m", "cdc.consumer"]
       ingress = null
-      env     = concat(local.py_env, [{ name = "OTEL_SERVICE_NAME", value = "cdc" }])
+      env = concat(local.py_env, [
+        { name = "OTEL_SERVICE_NAME", value = "cdc" },
+        # the psycopg2 auto-instrumentation wraps cursors and breaks the replication connection
+        { name = "OTEL_PYTHON_DISABLED_INSTRUMENTATIONS", value = "psycopg2" },
+      ])
     }
     worker = {
       image   = "${local.acr}/tao/worker:${var.image_tag}", cpu = 1, memory = "2Gi", min = 1, command = null
@@ -70,13 +74,17 @@ locals {
     console = {
       image   = "${local.acr}/tao/console:${var.image_tag}", cpu = 0.25, memory = "0.5Gi", min = 0, command = null
       ingress = { external = true, port = 80, transport = "auto" }
-      env     = [{ name = "API_UPSTREAM", value = "http://api" }, { name = "API_HOST", value = "api" }]
+      # nginx's resolver ignores DNS search suffixes, so it needs the API's internal FQDN
+      env = [
+        { name = "API_UPSTREAM", value = "http://api.internal.${azurerm_container_app_environment.env.default_domain}" },
+        { name = "API_HOST", value = "api.internal.${azurerm_container_app_environment.env.default_domain}" },
+      ]
     }
   }
 }
 
 resource "azurerm_container_app" "app" {
-  for_each                     = var.deploy_apps ? local.apps : {}
+  for_each                     = var.deploy_apps ? toset(keys(local.apps)) : toset([])
   name                         = each.key
   resource_group_name          = azurerm_resource_group.rg.name
   container_app_environment_id = azurerm_container_app_environment.env.id
@@ -94,7 +102,7 @@ resource "azurerm_container_app" "app" {
     identity = azurerm_user_assigned_identity.apps.id
   }
   dynamic "secret" {
-    for_each = toset([for e in each.value.env : e.secret if try(e.secret, null) != null])
+    for_each = toset([for e in local.apps[each.key].env : e.secret if try(e.secret, null) != null])
     content {
       name                = secret.value
       key_vault_secret_id = azurerm_key_vault_secret.s[secret.value].versionless_id
@@ -102,7 +110,7 @@ resource "azurerm_container_app" "app" {
     }
   }
   dynamic "ingress" {
-    for_each = each.value.ingress == null ? [] : [each.value.ingress]
+    for_each = local.apps[each.key].ingress == null ? [] : [local.apps[each.key].ingress]
     content {
       external_enabled = ingress.value.external
       # plain http://api and http://tools between apps inside the environment
@@ -117,16 +125,16 @@ resource "azurerm_container_app" "app" {
     }
   }
   template {
-    min_replicas = each.value.min
+    min_replicas = local.apps[each.key].min
     max_replicas = 1
     container {
       name    = each.key
-      image   = each.value.image
-      cpu     = each.value.cpu
-      memory  = each.value.memory
-      command = each.value.command
+      image   = local.apps[each.key].image
+      cpu     = local.apps[each.key].cpu
+      memory  = local.apps[each.key].memory
+      command = local.apps[each.key].command
       dynamic "env" {
-        for_each = each.value.env
+        for_each = local.apps[each.key].env
         content {
           name        = env.value.name
           value       = try(env.value.value, null)

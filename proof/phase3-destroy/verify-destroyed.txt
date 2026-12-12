@@ -1,0 +1,10 @@
+ok   resource group rg-python-temporal-agent-ops does not exist
+ok   no Container App for python-temporal-agent-ops
+ok   no Container Apps environment for python-temporal-agent-ops
+ok   no PostgreSQL Flexible Server for python-temporal-agent-ops
+ok   no Azure Cache for Redis for python-temporal-agent-ops
+ok   no Container Registry for python-temporal-agent-ops
+ok   no Private endpoint for python-temporal-agent-ops
+ok   no Log Analytics workspace for python-temporal-agent-ops
+ok   no resource tagged Project=python-temporal-agent-ops
+ok   no Container Apps managed resource group

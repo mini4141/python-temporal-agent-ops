@@ -1,0 +1,4 @@
+PASS  200 https://console.greenpebble-5eb011b9.southeastasia.azurecontainerapps.io/healthz
+PASS  200 https://console.greenpebble-5eb011b9.southeastasia.azurecontainerapps.io/api/healthz
+PASS  200 https://tools.greenpebble-5eb011b9.southeastasia.azurecontainerapps.io/healthz
+PASS  200 https://temporal-ui.greenpebble-5eb011b9.southeastasia.azurecontainerapps.io/

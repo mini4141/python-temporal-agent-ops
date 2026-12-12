@@ -26,6 +26,7 @@ def setup(service: str) -> logging.Logger:
     root = logging.getLogger()
     root.handlers[:] = [handler]
     root.setLevel(os.environ.get("LOG_LEVEL", "INFO"))
+    logging.getLogger("azure").setLevel(logging.WARNING)  # the telemetry exporter logs every HTTP call at INFO
     if os.environ.get("APPLICATIONINSIGHTS_CONNECTION_STRING"):
         from azure.monitor.opentelemetry import configure_azure_monitor
 

@@ -1,7 +1,9 @@
 # Django API, Celery, CDC consumer and FastAPI tool service (image tao/app)
 Django==5.2.20
 djangorestframework==3.18.3
-celery==5.7.0
+celery==5.5.3
+# kombu 5.6+ uses ZRANGE BYSCORE REV (Redis 6.2+); Azure Cache for Redis runs Redis 6.0
+kombu==5.5.4
 redis==8.2.0
 psycopg2-binary==2.9.13
 temporalio==1.38.0

@@ -1,0 +1,40 @@
+12:14:55  task 5 created, workflow agent-task-5
+12:15:15  steps done before the crash: ['plan', 'fetch']
+12:15:15  $ az containerapp revision deactivate --subscription <SUBSCRIPTION_ID> -g rg-python-temporal-agent-ops -n worker --revision worker--0000001 -o none
+12:15:18  worker killed; the workflow waits in Temporal (no worker polls the task queue)
+12:15:38  after 20 s without a worker: status=step:fetch steps=['plan', 'fetch']
+12:15:38  $ az containerapp revision activate --subscription <SUBSCRIPTION_ID> -g rg-python-temporal-agent-ops -n worker --revision worker--0000001 -o none
+12:15:43  worker restarted
+12:16:43  finished: 20 items checked: 15 ok, 4 degraded, 1 down. Needs attention: item-02, item-05, item-09, item-19, item-20.
+
+Result rows written by the activities (one row per completed step):
+  step       attempt  worker
+  plan       1        1@worker--0000001-775f5d6fc5-bbpw5/d1cf06
+  fetch      1        1@worker--0000001-775f5d6fc5-bbpw5/d1cf06
+  summarise  2        1@worker--0000001-775f5d6fc5-tt6sh/5a7f53
+  store      1        1@worker--0000001-775f5d6fc5-tt6sh/5a7f53
+  notify     1        1@worker--0000001-775f5d6fc5-tt6sh/5a7f53
+
+Temporal history of agent-task-5 (COMPLETED), activity and worker events:
+  #1   05:14:56  workflow_execution_started       
+  #5   05:14:56  activity_task_scheduled          activity=plan
+  #6   05:14:56  activity_task_started            activity=plan attempt=1 worker=1@worker--0000001-775f5d6fc5-bbpw5/d1cf06
+  #7   05:15:04  activity_task_completed          activity=plan worker=1@worker--0000001-775f5d6fc5-bbpw5/d1cf06
+  #11  05:15:04  activity_task_scheduled          activity=fetch_pages
+  #12  05:15:04  activity_task_started            activity=fetch_pages attempt=1 worker=1@worker--0000001-775f5d6fc5-bbpw5/d1cf06
+  #13  05:15:15  activity_task_completed          activity=fetch_pages worker=1@worker--0000001-775f5d6fc5-bbpw5/d1cf06
+  #17  05:15:15  activity_task_scheduled          activity=summarise
+  #18  05:16:18  activity_task_started            activity=summarise attempt=2 worker=1@worker--0000001-775f5d6fc5-tt6sh/5a7f53
+  #19  05:16:26  activity_task_completed          activity=summarise worker=1@worker--0000001-775f5d6fc5-tt6sh/5a7f53
+  #23  05:16:26  activity_task_scheduled          activity=store
+  #24  05:16:27  activity_task_started            activity=store attempt=1 worker=1@worker--0000001-775f5d6fc5-tt6sh/5a7f53
+  #25  05:16:35  activity_task_completed          activity=store worker=1@worker--0000001-775f5d6fc5-tt6sh/5a7f53
+  #29  05:16:35  activity_task_scheduled          activity=notify
+  #30  05:16:35  activity_task_started            activity=notify attempt=1 worker=1@worker--0000001-775f5d6fc5-tt6sh/5a7f53
+  #31  05:16:43  activity_task_completed          activity=notify worker=1@worker--0000001-775f5d6fc5-tt6sh/5a7f53
+  #35  05:16:43  workflow_execution_completed     
+
+PASS  every step completed exactly once
+PASS  steps 1-2 ran on the first worker, steps 3-5 on the restarted one
+PASS  history schedules each activity once
+PASS  workflow completed

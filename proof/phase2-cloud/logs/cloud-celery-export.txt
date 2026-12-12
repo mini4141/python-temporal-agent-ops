@@ -1,0 +1,17 @@
+$ POST /exports  (queues tasks.jobs.build_export on Celery via Redis)
+{"id":2,"status":"pending","rows":0,"created_at":"2026-12-12T05:19:01.051866Z"}
+
+$ GET /exports/2
+{"id":2,"status":"ready","rows":5,"created_at":"2026-12-12T05:19:01.051866Z"}
+
+$ GET /exports/2?download=1  (CSV)
+date: Sat, 12 Dec 2026 05:19:02 GMT
+content-type: text/csv
+content-disposition: attachment; filename="tasks-export-2.csv"
+allow: GET, OPTIONS
+task_id,title,status,items,summary,workflow_id,created_at
+1,Seed: check 10 items,created,10,,,2026-12-12T04:43:00.315009+00:00
+2,Crash demo: collect the status of 20 items,done,20,reviewed by operator,agent-task-2,2026-12-12T04:48:58.608533+00:00
+3,Crash demo: collect the status of 20 items,done,20,reviewed by operator,agent-task-3,2026-12-12T04:56:24.973486+00:00
+4,Crash demo: collect the status of 20 items,done,20,"20 items checked: 15 ok, 4 degraded, 1 down. Needs attention: item-02, item-05, item-09, item-19, item-20.",agent-task-4,2026-12-12T05:12:21.894560+00:00
+5,Crash demo: collect the status of 20 items,done,20,reviewed by operator,agent-task-5,2026-12-12T05:14:56.562422+00:00
