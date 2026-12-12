@@ -14,27 +14,27 @@ Started: 2026-12-12. Cloud window start: not started.
 - Project compose name / label: `tao` (images `tao/*`)
 
 ## Phase 0: scaffold
-- [ ] README.md, PROGRESS.md, docs/DECISIONS.md, docs/AI_USAGE.md, .gitignore, .gitattributes, .env.example, CI workflow
+- [x] README.md, PROGRESS.md, docs/DECISIONS.md, docs/AI_USAGE.md, .gitignore, .gitattributes, .env.example, CI workflow
 
 ## Requirement coverage matrix (SPECS section 2)
-- [ ] Python backend with Django REST Framework (`api/`)
-- [ ] FastAPI services (`tools/`)
-- [ ] Temporal workflows and activities (`workflows/`)
-- [ ] Durable execution and retries (`workflows/tests`, crash and resume)
-- [ ] Celery background tasks (`api/tasks/jobs.py`)
-- [ ] PostgreSQL (`api/`)
-- [ ] Change data capture (`cdc/`)
-- [ ] Redis (Celery broker, cache)
-- [ ] Playwright browser automation (`workflows/activities/browser.py`)
-- [ ] LLM tool-calling agent (mock) (`tools/agent.py`)
-- [ ] React and TypeScript console, TanStack Query (`console/`)
-- [ ] Azure Container Apps, Terraform, CI/CD (`infra/`, `.github/workflows`)
+- [x] Python backend with Django REST Framework (`api/`)
+- [x] FastAPI services (`tools/`)
+- [x] Temporal workflows and activities (`workflows/`)
+- [x] Durable execution and retries (`workflows/tests`, crash and resume)
+- [x] Celery background tasks (`api/tasks/jobs.py`)
+- [x] PostgreSQL (`api/`)
+- [x] Change data capture (`cdc/`)
+- [x] Redis (Celery broker, cache)
+- [x] Playwright browser automation (`workflows/activities/browser.py`)
+- [x] LLM tool-calling agent (mock) (`tools/agent.py`)
+- [x] React and TypeScript console, TanStack Query (`console/`)
+- [ ] Azure Container Apps, Terraform, CI/CD (`infra/`, `.github/workflows`) (CI done; cloud in Phase 2)
 
 ## Phase 1: local (SPECS section 9)
-- [ ] `tests/`: pytest, replay and activity reports
-- [ ] `logs/`: crash and resume, CDC audit, Celery export, agent plan
-- [ ] `screenshots/01-console.png`, `02-temporal.png`
-- [ ] `scripts/test-all.sh` green, CI green on `main`
+- [x] `tests/`: pytest, replay and activity reports
+- [x] `logs/`: crash and resume, CDC audit, Celery export, agent plan
+- [x] `screenshots/01-console.png`, `02-temporal.png`
+- [x] `scripts/test-all.sh` green, CI green on `main` (run 48926418937)
 
 ## Phase 2: cloud (SPECS section 10)
 - [ ] `screenshots/01-cloud-console.png`, `02-cloud-temporal.png`

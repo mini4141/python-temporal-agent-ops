@@ -61,7 +61,22 @@ class Writer:
         msg.cursor.send_feedback(flush_lsn=msg.data_start)
 
 
+def grant_replication():
+    """Managed Postgres (Azure Flexible Server) admins lack REPLICATION until they grant it to themselves."""
+    conn = psycopg2.connect(dsn())
+    conn.autocommit = True
+    try:
+        with conn.cursor() as cur:
+            cur.execute("select rolreplication or rolsuper from pg_roles where rolname = current_user")
+            if not cur.fetchone()[0]:
+                cur.execute("alter role current_user with replication")
+                jsonlog.log(logger, "replication attribute granted to current user")
+    finally:
+        conn.close()
+
+
 def run():
+    grant_replication()
     conn = psycopg2.connect(dsn(), connection_factory=psycopg2.extras.LogicalReplicationConnection)
     cur = conn.cursor()
     try:
