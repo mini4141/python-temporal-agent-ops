@@ -1,0 +1,30 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lint (ruff)
+        run: pipx run ruff==0.17.7 check .
+      - name: Test layers (pytest API/tools/CDC, Temporal time-skipping + replay, Playwright activity, React component, e2e crash and resume)
+        run: bash scripts/test-all.sh
+        env:
+          TEST_OUT: test-reports
+      - name: Service logs on failure
+        if: failure()
+        run: docker compose logs --tail 80
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-reports
+          path: test-reports
+      - name: Stop the stack
+        if: always()
+        run: bash scripts/dev-down.sh

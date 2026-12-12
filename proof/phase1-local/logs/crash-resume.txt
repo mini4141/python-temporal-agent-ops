@@ -1,0 +1,47 @@
+10:34:38  task 4 created, workflow agent-task-4
+10:34:57  steps done before the crash: ['plan', 'fetch']
+10:34:57  $ docker compose kill worker
+    Container tao-worker-1 Killing 
+     Container tao-worker-1 Killed
+10:34:58  worker killed; the workflow waits in Temporal (no worker polls the task queue)
+10:35:18  after 20 s without a worker: status=step:fetch steps=['plan', 'fetch']
+10:35:18  $ docker compose rm -f worker && STEP_DELAY_SECONDS=8 docker compose up -d --no-deps worker
+     Container tao-worker-1 Removed 
+     Container tao-worker-1 Creating 
+     Container tao-worker-1 Created 
+     Container tao-worker-1 Starting 
+     Container tao-worker-1 Started
+10:35:20  worker restarted
+10:35:46  finished: 20 items checked: 15 ok, 4 degraded, 1 down. Needs attention: item-02, item-05, item-09, item-19, item-20.
+
+Result rows written by the activities (one row per completed step):
+  step       attempt  worker
+  plan       1        1@48dc45516849/6d29ee
+  fetch      1        1@48dc45516849/6d29ee
+  summarise  2        1@010ce972c19e/ea639d
+  store      1        1@010ce972c19e/ea639d
+  notify     1        1@010ce972c19e/ea639d
+
+Temporal history of agent-task-4 (COMPLETED), activity and worker events:
+  #1   03:34:38  workflow_execution_started       
+  #5   03:34:38  activity_task_scheduled          activity=plan
+  #6   03:34:38  activity_task_started            activity=plan attempt=1 worker=1@48dc45516849/6d29ee
+  #7   03:34:46  activity_task_completed          activity=plan worker=1@48dc45516849/6d29ee
+  #11  03:34:46  activity_task_scheduled          activity=fetch_pages
+  #12  03:34:46  activity_task_started            activity=fetch_pages attempt=1 worker=1@48dc45516849/6d29ee
+  #13  03:34:56  activity_task_completed          activity=fetch_pages worker=1@48dc45516849/6d29ee
+  #17  03:34:56  activity_task_scheduled          activity=summarise
+  #18  03:35:21  activity_task_started            activity=summarise attempt=2 worker=1@010ce972c19e/ea639d
+  #19  03:35:29  activity_task_completed          activity=summarise worker=1@010ce972c19e/ea639d
+  #23  03:35:29  activity_task_scheduled          activity=store
+  #24  03:35:29  activity_task_started            activity=store attempt=1 worker=1@010ce972c19e/ea639d
+  #25  03:35:37  activity_task_completed          activity=store worker=1@010ce972c19e/ea639d
+  #29  03:35:37  activity_task_scheduled          activity=notify
+  #30  03:35:37  activity_task_started            activity=notify attempt=1 worker=1@010ce972c19e/ea639d
+  #31  03:35:46  activity_task_completed          activity=notify worker=1@010ce972c19e/ea639d
+  #35  03:35:46  workflow_execution_completed     
+
+PASS  every step completed exactly once
+PASS  steps 1-2 ran on the first worker, steps 3-5 on the restarted one
+PASS  history schedules each activity once
+PASS  workflow completed

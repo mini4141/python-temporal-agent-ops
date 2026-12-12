@@ -1,0 +1,22 @@
+$ POST /exports  (queues tasks.jobs.build_export on Celery via Redis)
+{"id":3,"status":"pending","rows":0,"created_at":"2026-12-12T03:38:23.788132Z"}
+
+$ GET /exports/3
+{"id":3,"status":"ready","rows":4,"created_at":"2026-12-12T03:38:23.788132Z"}
+
+$ GET /exports/3?download=1  (CSV)
+Date: Sat, 12 Dec 2026 03:38:24 GMT
+Content-Type: text/csv
+Content-Disposition: attachment; filename="tasks-export-3.csv"
+Allow: GET, OPTIONS
+task_id,title,status,items,summary,workflow_id,created_at
+1,Seed: check 10 items,done,10,"10 items checked: 7 ok, 3 degraded, 0 down. Needs attention: item-02, item-05, item-09.",agent-task-1,2026-12-12T03:32:13.681968+00:00
+2,Crash demo: collect the status of 20 items,done,20,"20 items checked: 15 ok, 4 degraded, 1 down. Needs attention: item-02, item-05, item-09, item-19, item-20.",agent-task-2,2026-12-12T03:32:47.308643+00:00
+3,Crash demo: collect the status of 20 items,done,20,"20 items checked: 15 ok, 4 degraded, 1 down. Needs attention: item-02, item-05, item-09, item-19, item-20.",agent-task-3,2026-12-12T03:33:41.545649+00:00
+4,Crash demo: collect the status of 20 items,done,20,reviewed by operator,agent-task-4,2026-12-12T03:34:38.126240+00:00
+{"ts": "2026-12-12T03:34:00Z", "level": "INFO", "logger": "celery.jobs", "msg": "notification sent (mock, no email)", "task_id": 2, "to": "ops-team", "summary": "20 items checked: 15 ok, 4 degraded, 1 down. Needs attention: item-02, item-05, item-09, item-19, item-20."}
+{"ts": "2026-12-12T03:34:24Z", "level": "INFO", "logger": "celery.jobs", "msg": "notification sent (mock, no email)", "task_id": 3, "to": "ops-team", "summary": "20 items checked: 15 ok, 4 degraded, 1 down. Needs attention: item-02, item-05, item-09, item-19, item-20."}
+{"ts": "2026-12-12T03:35:46Z", "level": "INFO", "logger": "celery.jobs", "msg": "notification sent (mock, no email)", "task_id": 4, "to": "ops-team", "summary": "20 items checked: 15 ok, 4 degraded, 1 down. Needs attention: item-02, item-05, item-09, item-19, item-20."}
+{"ts": "2026-12-12T03:36:32Z", "level": "INFO", "logger": "celery.jobs", "msg": "export built", "export_id": 1, "rows": 4}
+{"ts": "2026-12-12T03:37:00Z", "level": "INFO", "logger": "celery.jobs", "msg": "export built", "export_id": 2, "rows": 4}
+{"ts": "2026-12-12T03:38:23Z", "level": "INFO", "logger": "celery.jobs", "msg": "export built", "export_id": 3, "rows": 4}

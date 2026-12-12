@@ -1,0 +1,212 @@
+{
+    "workflow_id": "agent-task-4",
+    "run_id": "01a26851-2550-7935-97f9-9682aabd6ecf",
+    "status": "COMPLETED",
+    "events": [
+        {
+            "id": 1,
+            "time": "2026-12-12T03:34:38.160604145Z",
+            "type": "workflow_execution_started"
+        },
+        {
+            "id": 2,
+            "time": "2026-12-12T03:34:38.160680745Z",
+            "type": "workflow_task_scheduled"
+        },
+        {
+            "id": 3,
+            "time": "2026-12-12T03:34:38.249036044Z",
+            "type": "workflow_task_started"
+        },
+        {
+            "id": 4,
+            "time": "2026-12-12T03:34:38.277781043Z",
+            "type": "workflow_task_completed"
+        },
+        {
+            "id": 5,
+            "time": "2026-12-12T03:34:38.277851443Z",
+            "type": "activity_task_scheduled",
+            "activity": "plan"
+        },
+        {
+            "id": 6,
+            "time": "2026-12-12T03:34:38.302845743Z",
+            "type": "activity_task_started",
+            "activity": "plan",
+            "attempt": 1,
+            "worker": "1@48dc45516849/6d29ee"
+        },
+        {
+            "id": 7,
+            "time": "2026-12-12T03:34:46.568488282Z",
+            "type": "activity_task_completed",
+            "activity": "plan",
+            "worker": "1@48dc45516849/6d29ee"
+        },
+        {
+            "id": 8,
+            "time": "2026-12-12T03:34:46.568524082Z",
+            "type": "workflow_task_scheduled"
+        },
+        {
+            "id": 9,
+            "time": "2026-12-12T03:34:46.596419782Z",
+            "type": "workflow_task_started"
+        },
+        {
+            "id": 10,
+            "time": "2026-12-12T03:34:46.619499382Z",
+            "type": "workflow_task_completed"
+        },
+        {
+            "id": 11,
+            "time": "2026-12-12T03:34:46.619557482Z",
+            "type": "activity_task_scheduled",
+            "activity": "fetch_pages"
+        },
+        {
+            "id": 12,
+            "time": "2026-12-12T03:34:46.634934482Z",
+            "type": "activity_task_started",
+            "activity": "fetch_pages",
+            "attempt": 1,
+            "worker": "1@48dc45516849/6d29ee"
+        },
+        {
+            "id": 13,
+            "time": "2026-12-12T03:34:56.366294637Z",
+            "type": "activity_task_completed",
+            "activity": "fetch_pages",
+            "worker": "1@48dc45516849/6d29ee"
+        },
+        {
+            "id": 14,
+            "time": "2026-12-12T03:34:56.366302337Z",
+            "type": "workflow_task_scheduled"
+        },
+        {
+            "id": 15,
+            "time": "2026-12-12T03:34:56.419308242Z",
+            "type": "workflow_task_started"
+        },
+        {
+            "id": 16,
+            "time": "2026-12-12T03:34:56.452756045Z",
+            "type": "workflow_task_completed"
+        },
+        {
+            "id": 17,
+            "time": "2026-12-12T03:34:56.452818445Z",
+            "type": "activity_task_scheduled",
+            "activity": "summarise"
+        },
+        {
+            "id": 18,
+            "time": "2026-12-12T03:35:21.394659602Z",
+            "type": "activity_task_started",
+            "activity": "summarise",
+            "attempt": 2,
+            "worker": "1@010ce972c19e/ea639d"
+        },
+        {
+            "id": 19,
+            "time": "2026-12-12T03:35:29.596554055Z",
+            "type": "activity_task_completed",
+            "activity": "summarise",
+            "worker": "1@010ce972c19e/ea639d"
+        },
+        {
+            "id": 20,
+            "time": "2026-12-12T03:35:29.596564155Z",
+            "type": "workflow_task_scheduled"
+        },
+        {
+            "id": 21,
+            "time": "2026-12-12T03:35:29.632898060Z",
+            "type": "workflow_task_started"
+        },
+        {
+            "id": 22,
+            "time": "2026-12-12T03:35:29.690090768Z",
+            "type": "workflow_task_completed"
+        },
+        {
+            "id": 23,
+            "time": "2026-12-12T03:35:29.690131468Z",
+            "type": "activity_task_scheduled",
+            "activity": "store"
+        },
+        {
+            "id": 24,
+            "time": "2026-12-12T03:35:29.714298672Z",
+            "type": "activity_task_started",
+            "activity": "store",
+            "attempt": 1,
+            "worker": "1@010ce972c19e/ea639d"
+        },
+        {
+            "id": 25,
+            "time": "2026-12-12T03:35:37.906184287Z",
+            "type": "activity_task_completed",
+            "activity": "store",
+            "worker": "1@010ce972c19e/ea639d"
+        },
+        {
+            "id": 26,
+            "time": "2026-12-12T03:35:37.906189587Z",
+            "type": "workflow_task_scheduled"
+        },
+        {
+            "id": 27,
+            "time": "2026-12-12T03:35:37.929420388Z",
+            "type": "workflow_task_started"
+        },
+        {
+            "id": 28,
+            "time": "2026-12-12T03:35:37.957864989Z",
+            "type": "workflow_task_completed"
+        },
+        {
+            "id": 29,
+            "time": "2026-12-12T03:35:37.957922489Z",
+            "type": "activity_task_scheduled",
+            "activity": "notify"
+        },
+        {
+            "id": 30,
+            "time": "2026-12-12T03:35:37.983491390Z",
+            "type": "activity_task_started",
+            "activity": "notify",
+            "attempt": 1,
+            "worker": "1@010ce972c19e/ea639d"
+        },
+        {
+            "id": 31,
+            "time": "2026-12-12T03:35:46.132589267Z",
+            "type": "activity_task_completed",
+            "activity": "notify",
+            "worker": "1@010ce972c19e/ea639d"
+        },
+        {
+            "id": 32,
+            "time": "2026-12-12T03:35:46.132595267Z",
+            "type": "workflow_task_scheduled"
+        },
+        {
+            "id": 33,
+            "time": "2026-12-12T03:35:46.145511168Z",
+            "type": "workflow_task_started"
+        },
+        {
+            "id": 34,
+            "time": "2026-12-12T03:35:46.161078068Z",
+            "type": "workflow_task_completed"
+        },
+        {
+            "id": 35,
+            "time": "2026-12-12T03:35:46.161118269Z",
+            "type": "workflow_execution_completed"
+        }
+    ]
+}

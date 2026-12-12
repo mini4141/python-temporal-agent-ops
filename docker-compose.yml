@@ -1,0 +1,81 @@
+name: tao
+x-app: &app
+  image: tao/app:local
+  build: { context: ., dockerfile: docker/app.Dockerfile }
+  env_file: .env
+  restart: unless-stopped
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_healthy }
+
+services:
+  postgres:
+    image: postgres:16.16-alpine
+    command: ["postgres", "-c", "wal_level=logical", "-c", "max_replication_slots=4", "-c", "max_wal_senders=4"]
+    environment:
+      POSTGRES_DB: agentops
+      POSTGRES_USER: agentops
+      POSTGRES_PASSWORD: agentops-local
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "agentops"], interval: 3s, retries: 30 }
+
+  redis:
+    image: redis:8.6-alpine
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 3s, retries: 30 }
+
+  temporal:
+    image: temporalio/auto-setup:1.29.7
+    environment:
+      DB: postgres12
+      DB_PORT: "5432"
+      POSTGRES_SEEDS: postgres
+      POSTGRES_USER: agentops
+      POSTGRES_PWD: agentops-local
+    depends_on: { postgres: { condition: service_healthy } }
+    healthcheck:
+      test: ["CMD-SHELL", "temporal operator namespace describe -n default --address $$(hostname -i):7233 >/dev/null"]
+      interval: 5s
+      retries: 60
+
+  temporal-ui:
+    image: temporalio/ui:2.60.1
+    environment: { TEMPORAL_ADDRESS: "temporal:7233" }
+    ports: ["8088:8080"]
+    depends_on: [temporal]
+
+  api:
+    <<: *app
+    command: ["sh", "-c", "python manage.py migrate --noinput && exec gunicorn agentops.wsgi -b 0.0.0.0:8000 -w 2 --timeout 60"]
+    ports: ["8000:8000"]
+
+  celery:
+    <<: *app
+    command: ["celery", "-A", "agentops", "worker", "-l", "info", "--concurrency", "2"]
+
+  cdc:
+    <<: *app
+    command: ["python", "-m", "cdc.consumer"]
+
+  tools:
+    <<: *app
+    command: ["uvicorn", "tools.main:app", "--host", "0.0.0.0", "--port", "8001", "--no-access-log"]
+    ports: ["8001:8001"]
+
+  worker:
+    image: tao/worker:local
+    build: { context: ., dockerfile: docker/worker.Dockerfile }
+    env_file: .env
+    environment:
+      STEP_DELAY_SECONDS: ${STEP_DELAY_SECONDS:-0}
+    restart: "no"
+    depends_on:
+      temporal: { condition: service_healthy }
+
+  console:
+    image: tao/console:local
+    build: { context: console }
+    ports: ["3000:80"]
+    depends_on: [api]
+
+volumes:
+  pgdata:

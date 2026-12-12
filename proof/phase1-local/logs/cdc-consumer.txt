@@ -1,0 +1,8 @@
+{"ts": "2026-12-12T03:34:46Z", "level": "INFO", "logger": "cdc", "msg": "audit row written", "table": "public.task", "op": "UPDATE", "id": 4, "status": "step:plan"}
+{"ts": "2026-12-12T03:34:56Z", "level": "INFO", "logger": "cdc", "msg": "audit row written", "table": "public.task", "op": "UPDATE", "id": 4, "status": "step:fetch"}
+{"ts": "2026-12-12T03:35:29Z", "level": "INFO", "logger": "cdc", "msg": "audit row written", "table": "public.task", "op": "UPDATE", "id": 4, "status": "step:summarise"}
+{"ts": "2026-12-12T03:35:37Z", "level": "INFO", "logger": "cdc", "msg": "audit row written", "table": "public.task", "op": "UPDATE", "id": 4, "status": "done"}
+{"ts": "2026-12-12T03:35:46Z", "level": "INFO", "logger": "cdc", "msg": "audit row written", "table": "public.task", "op": "UPDATE", "id": 4, "status": "done"}
+{"ts": "2026-12-12T03:36:28Z", "level": "INFO", "logger": "cdc", "msg": "audit row written", "table": "public.task", "op": "UPDATE", "id": 4, "status": "done"}
+{"ts": "2026-12-12T03:36:57Z", "level": "INFO", "logger": "cdc", "msg": "audit row written", "table": "public.task", "op": "UPDATE", "id": 4, "status": "done"}
+{"ts": "2026-12-12T03:38:19Z", "level": "INFO", "logger": "cdc", "msg": "audit row written", "table": "public.task", "op": "UPDATE", "id": 4, "status": "done"}

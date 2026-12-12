@@ -1,0 +1,4 @@
+ Container tao-worker-run-1eea07e0532b Creating 
+ Container tao-worker-run-1eea07e0532b Created 
+...                                                                      [100%]
+3 passed in 5.56s

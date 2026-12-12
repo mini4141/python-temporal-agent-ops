@@ -1,0 +1,18 @@
+tasks
+ [X] 0001_initial
+                List of relations
+ Schema |        Name         | Type  |  Owner   
+--------+---------------------+-------+----------
+ public | audit_log           | table | agentops
+ public | django_content_type | table | agentops
+ public | django_migrations   | table | agentops
+ public | export              | table | agentops
+ public | result              | table | agentops
+ public | task                | table | agentops
+(6 rows)
+
+ slot_name |    plugin     | slot_type | active 
+-----------+---------------+-----------+--------
+ tao_audit | test_decoding | logical   | t
+(1 row)
+

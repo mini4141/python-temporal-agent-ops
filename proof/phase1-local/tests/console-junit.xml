@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="1" failures="0" errors="0" time="0.064327019">
+    <testsuite name="src/TaskList.test.tsx" timestamp="2026-12-12T03:27:16.575Z" hostname="0360d3c6ed79" tests="1" failures="0" errors="0" skipped="0" time="0.064327019">
+        <testcase classname="src/TaskList.test.tsx" name="shows a finished task with all five steps done" time="0.059876618">
+        </testcase>
+    </testsuite>
+</testsuites>

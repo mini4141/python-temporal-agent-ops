@@ -1,0 +1,8 @@
+.git
+.local
+proof
+infra
+console/node_modules
+console/dist
+**/__pycache__
+**/.pytest_cache

@@ -1,0 +1,37 @@
+ Container tao-worker-run-1eea07e0532b Creating 
+ Container tao-worker-run-1eea07e0532b Created 
+...                                                                      [100%]
+3 passed in 5.56s
+
+Browser activity results in the crash demo task (read by headless Chromium):
+{
+ "step": "fetch",
+ "output": {
+  "pages": 20,
+  "statuses": {
+   "item-01": "ok",
+   "item-02": "degraded",
+   "item-03": "ok",
+   "item-04": "ok",
+   "item-05": "degraded",
+   "item-06": "ok",
+   "item-07": "ok",
+   "item-08": "ok",
+   "item-09": "degraded",
+   "item-10": "ok",
+   "item-11": "ok",
+   "item-12": "ok",
+   "item-13": "ok",
+   "item-14": "ok",
+   "item-15": "ok",
+   "item-16": "ok",
+   "item-17": "ok",
+   "item-18": "ok",
+   "item-19": "degraded",
+   "item-20": "down"
+  }
+ },
+ "attempt": 1,
+ "worker": "1@48dc45516849/6d29ee",
+ "at": "2026-12-12T03:34:56.333886Z"
+}

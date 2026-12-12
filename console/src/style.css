@@ -1,0 +1,16 @@
+body { margin: 0; font: 14px/1.45 system-ui, sans-serif; background: #f6f8fa; color: #1f2328; }
+main { max-width: 1200px; margin: 0 auto; padding: 16px 24px; }
+header { display: flex; align-items: baseline; gap: 12px; border-bottom: 1px solid #d0d7de; margin-bottom: 12px; }
+header h1 { margin: 8px 0; font-size: 22px; } header span { color: #59636e; }
+h2 { font-size: 16px; margin: 16px 0 8px; }
+.row { display: flex; gap: 12px; align-items: center; } form { display: flex; gap: 8px; }
+input { padding: 6px 8px; border: 1px solid #d0d7de; border-radius: 6px; } input[type=number] { width: 60px; } input:first-child { width: 280px; }
+button { padding: 6px 12px; border: 1px solid #1f883d; background: #1f883d; color: #fff; border-radius: 6px; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #d0d7de; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid #eaeef2; } th { background: #f6f8fa; font-weight: 600; }
+tr.sel td { background: #ddf4ff; } .tasks tbody tr { cursor: pointer; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #d0d7de; margin-right: 4px; }
+.dot.on { background: #1f883d; } .count { margin-left: 6px; color: #59636e; }
+.badge { padding: 2px 8px; border-radius: 10px; background: #fff8c5; } .badge.done { background: #dafbe1; } .badge.cancelled { background: #ffebe9; }
+.mono { font-family: Consolas, monospace; font-size: 12px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .summary { background: #fff; border: 1px solid #d0d7de; padding: 8px; border-radius: 6px; }

@@ -1,0 +1,15 @@
+Audit rows for task 4, written by the CDC consumer from the logical replication slot (not by the API):
+  audit #22   INSERT  lsn=44619296     status=created
+  audit #23   UPDATE  lsn=44623888     status=running
+  audit #24   UPDATE  lsn=44664064     status=step:plan
+  audit #25   UPDATE  lsn=44681520     status=step:fetch
+  audit #26   UPDATE  lsn=44752864     status=step:summarise
+  audit #27   UPDATE  lsn=44772560     status=done
+  audit #28   UPDATE  lsn=44789504     status=done
+  audit #29   UPDATE  lsn=44844200     status=done
+  audit #30   UPDATE  lsn=44869512     status=done
+
+Update the task now and watch a new audit row appear:
+  audit rows before=9 after=10
+  newest: {"id": 31, "table": "task", "op": "UPDATE", "row": {"id": 4, "items": ["item-01", "item-02", "item-03", "item-04", "item-05", "item-06", "item-07", "item-08", "item-09", "item-10", "item-11", "item-12", "item-13", "item-14", "item-15", "item-16", "item-17", "item-18", "item-19", "item-20"], "title": "Crash demo: collect the status of 20 items", "status": "done", "summary": "reviewed by operator", "created_at": "2026-12-12 03:34:38.12624+00", "notified_at": "2026-12-12 03:35:46.08397+00", "workflow_id": "agent-task-4"}, "lsn": "45001336", "at": "2026-12-12T03:38:19.984100Z"}
+PASS  a task update created an audit row
